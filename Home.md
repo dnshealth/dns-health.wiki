@@ -1,4 +1,4 @@
-Useful Commands to DEMO
+# Useful Commands to DEMO
 
 ./main.py --domain kth.se --ns a.ns.kth.se b.ns.kth.se nic2.lth.se ns2.chalmers.se
 All pass.
@@ -6,43 +6,14 @@ All pass.
 ./main.py --domain kth.se --ns a.ns.kth.se b.ns.kth.se nic2.lth.se
 Consistency between delegation and zone will fail
 
+# Features explanation:
 
-
-Features explanation:
-
-Valid_hostname.py
-This feature checks if the given hostname and list of nameservers is valid:
-Not longer than 255 characters
-Contains only:
-ASCII characters a to z
-Numbers 0 to 9
-Hyphen ‘-’
-Must not end or start with hyphen
-No double hyphens though, except with internationalised domains like xn--4caa7c.com which corresponds to äöä.com
-network_diversity.py
-This feature checks if the network of nameservers is diverse:
-The nameservers are located in at least 2 different Autonomous Systems (at least 2 different ASN between all nameservers) for redundancy purposes
-consistent_authoritative_nameservers.py
-This feature checks if there is consistency between nameservers:
-NS record in given nameservers is the same
-SOA record in given nameservers is the same
-consistent_delegation_zone.py
-This feature checks if there is consistency between delegation and zone:
-NS records in each nameserver are equal to the list of nameservers given by the user
-prohibited_networks.py
-This feature checks if the NS server IP is global or if it falls in the “restricted” categories specified on the IANA web page. 
-The “restricted” IPs include:
-Private IPs (examples - 127.0.0.1, 192.168.0.0/24) 
-IPs used for multicasting 
-IPs used for loopbacks
-Depreciated IPs form the range (192.00.99.0/24)
-Shared IP addresses from the range (100.64.0.0/10)
-The check is done by querying a NS and extracting the IP corresponding to that NS. After that the NS IP is compared against two hard coded IP ranges (because special IP ranges) and IP ranges provided by the “ipaddress” library 
-same_source_address.py
-This feature makes a dns query to name servers and checks if they contain the same source IP address as the destination IP address of the initial query.
-If the dns query response came from an unexpected address then the check will fail.
-truncref.py
-Checks if the server supports single non-EDNS0 UDP DNS packet (512 bytes) responses.
-Old clients might not support EDNS0
-If authoritative name servers have the same TLD as their parent zone, check if there is at least one glue record of type “A” in the additional section of the DNS response(It gives the IP address for one of the authoritative name servers)
-If they do not have the same TLD as their parent zone, the previous check is skipped
+## Valid_hostname.py
+* This feature checks if the given hostname and list of nameservers is valid:
+  * Not longer than 255 characters
+  * Contains only:
+    * ASCII characters a to z
+    * Numbers 0 to 9
+    * Hyphen ‘-’
+  * Must not end or start with hyphen
+  * No double hyphens though, except with internationalised domains like xn--4caa7c.com which corresponds to äöä.com
