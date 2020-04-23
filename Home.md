@@ -13,7 +13,7 @@ Consistency between delegation and zone will fail
   * Not longer than 255 characters
   * Contains only:
     * ASCII characters a to z
-    * Numbers 0 to 9
+    * Numbers 0 to 9\\
     * Hyphen ‘-’
   * Must not end or start with hyphen
   * No double hyphens though, except with internationalised domains like xn--4caa7c.com which corresponds to äöä.com
