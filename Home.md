@@ -1,6 +1,6 @@
 # Useful Commands to DEMO
 
-`./main.py --domain kth.se --ns a.ns.kth.se b.ns.kth.se nic2.lth.se` ns2.chalmers.se
+`./main.py --domain kth.se --ns a.ns.kth.se b.ns.kth.se nic2.lth.se ns2.chalmers.se`
 All pass.
 
 `./main.py --domain kth.se --ns a.ns.kth.se b.ns.kth.se nic2.lth.se`
