@@ -4,7 +4,17 @@
 All pass.
 
 ./main.py --domain kth.se --ns a.ns.kth.se b.ns.kth.se nic2.lth.se
-Consistency between delegation and zone will fail
+_Consistency between delegation and zone_ will fail, because the NS servers listed will return ns2.chalmers.se which was not in user input.
+
+./main.py --domain google.se --ns a.ns.kth.se b.ns.kth.se nic2.lth.se ns2.chalmers.se
+_answer authoritatively_ and _Consistency between delegation and zone_ will fail, because the listed nameservers are not set up to serve requests about google.se
+
+./main.py --domain kth.se --ns a.ns.kth.se a.ns.kth.se
+_Unique Nameservers_ will fail, because only one unique nameserver was entered (2 is limit). _Network diversity_ will fail for the same reason.
+_Consistency between delegation and zone_ fails, because a.ns.kth.se thinks kth.se should have 3 other NS servers and they are not in user input.
+
+More demo commands coming
+
 
 # Features explanation:
 
