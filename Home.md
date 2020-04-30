@@ -67,3 +67,11 @@ Private IPs (examples - 127.0.0.1, 192.168.0.0/24)
   * Old clients might not support EDNS0
 * If authoritative name servers have the same TLD as their parent zone, check if there is at least one glue record of type “A” in the additional section of the DNS response(It gives the IP address for one of the authoritative name servers)
 * If they do not have the same TLD as their parent zone, the previous check is skipped
+
+## REST Api
+
+
+
+## Anti-CSRF tokens
+
+## Rate-limiting
