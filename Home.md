@@ -75,3 +75,4 @@ Private IPs (examples - 127.0.0.1, 192.168.0.0/24)
 ## Anti-CSRF tokens
 
 ## Rate-limiting
+In order to preserve a stable and “acceptable” number of requests per user, we used a token authentication technique, where we could send a unique token to every user as an identification tool, so every time he is performing a request in a certain time range, if he exceeds the number of requests in this amount of time, he will not be able to execute a query. This is due to unload the traffic from a possible bot attack and gives a more secure and robust structure on the server side of the application. In order to be more accurate in our comparisons with real time data, we decided to go with a timestamp feature, where we update the timestamp of a token every time there is a request from the client who owns the token, and if it queries more than 2 requests within 5 seconds, then it would be blocked. 
